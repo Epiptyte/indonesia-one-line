@@ -1,25 +1,23 @@
-"""Indonesia in One Line — Bromo at dawn, one flight from home.
+"""Indonesia in One Line — the Padang line.
 
-The reader is placed on the rim of Mount Bromo at first light: the
-crater smoking below, a sea of clouds underneath. The line does not
-list Indonesia's sights; it puts the reader in one of them, then
-closes the distance — "by this time tomorrow" and "one flight from
-home" turn a faraway volcano into a trip that can be booked tonight.
-Fresh because it is a moment (dawn on the rim), not a slogan.
-
-Chosen over seven other candidates against the judge brief: it was the
-only variant scoring top marks on making the reader want to book now
-(criterion 3) while keeping a single concrete image (criterion 2).
-141 characters, within the 1–280 gate.
+Writes one line (220 chars) promoting Indonesia to output/entry.txt.
+The line is a three-beat mini-story: a waiter stacks twelve dishes on
+your table before you say a word, you pay only for the ones you touch,
+and the bill still beats the sandwich in your fridge at home.
 """
 
-LINE = "By this time tomorrow you could be standing on Bromo's rim at dawn, watching the crater smoke beneath a sea of clouds — one flight from home."
+import os
 
-assert len(LINE) == 141
-assert 1 <= len(LINE) <= 280
+LINE = "In Padang, Indonesia, the waiter stacks twelve dishes on your table before you say a word — you pay only for the ones you touch, so you touch them all, and the bill is still less than the sandwich in your fridge at home."
 
 
-def main() -> None:
+def main():
+    assert 1 <= len(LINE) <= 280, "line must be 1-280 chars"
+    assert len(LINE) == 220, "line length changed"
+    outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
